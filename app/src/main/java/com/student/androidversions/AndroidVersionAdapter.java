@@ -67,10 +67,36 @@ public class AndroidVersionAdapter
         notifyDataSetChanged();
     }
 
+    // Highest version first: Oreo ... Donut
+    public void sortByVersionDescending() {
+        shown.sort((a, b) -> compareVersions(startOf(b.version), startOf(a.version)));
+        notifyDataSetChanged();
+    }
+
     public void restoreOriginalOrder() {
         shown.clear();
         shown.addAll(originalOrder);
         notifyDataSetChanged();
+    }
+
+    // "5.0 – 5.1.1" -> "5.0"
+    private static String startOf(String range) {
+        return range.split("\\s*[–-]\\s*")[0].trim();
+    }
+
+    // Compares "4.4" and "10.1" number by number, not as text
+    private static int compareVersions(String a, String b) {
+        String[] partsA = a.split("\\.");
+        String[] partsB = b.split("\\.");
+        int length = Math.max(partsA.length, partsB.length);
+        for (int i = 0; i < length; i++) {
+            int numA = i < partsA.length ? Integer.parseInt(partsA[i]) : 0;
+            int numB = i < partsB.length ? Integer.parseInt(partsB[i]) : 0;
+            if (numA != numB) {
+                return Integer.compare(numA, numB);
+            }
+        }
+        return 0;
     }
 
     static class VersionHolder extends RecyclerView.ViewHolder {

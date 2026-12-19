@@ -12,8 +12,10 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
+    private enum SortMode { NONE, NAME, VERSION }
+
     private AndroidVersionAdapter adapter;
-    private boolean sortedByName = false;
+    private SortMode sortMode = SortMode.NONE;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,17 +28,38 @@ public class MainActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
 
         Button sortButton = findViewById(R.id.sortButton);
+        Button versionButton = findViewById(R.id.sortVersionButton);
+
         sortButton.setOnClickListener(v -> {
-            if (sortedByName) {
+            if (sortMode == SortMode.NAME) {
                 adapter.restoreOriginalOrder();
-                sortButton.setText(R.string.sort_button);
+                sortMode = SortMode.NONE;
             } else {
                 adapter.sortByCodeName();
-                sortButton.setText(R.string.sort_button_active);
+                sortMode = SortMode.NAME;
             }
-            sortedByName = !sortedByName;
+            updateButtons(sortButton, versionButton);
             recyclerView.scrollToPosition(0);
         });
+
+        versionButton.setOnClickListener(v -> {
+            if (sortMode == SortMode.VERSION) {
+                adapter.restoreOriginalOrder();
+                sortMode = SortMode.NONE;
+            } else {
+                adapter.sortByVersionDescending();
+                sortMode = SortMode.VERSION;
+            }
+            updateButtons(sortButton, versionButton);
+            recyclerView.scrollToPosition(0);
+        });
+    }
+
+    private void updateButtons(Button nameButton, Button versionButton) {
+        nameButton.setText(sortMode == SortMode.NAME
+                ? R.string.sort_button_active : R.string.sort_button);
+        versionButton.setText(sortMode == SortMode.VERSION
+                ? R.string.sort_version_active : R.string.sort_version_button);
     }
 
     private List<AndroidVersion> createVersions() {
