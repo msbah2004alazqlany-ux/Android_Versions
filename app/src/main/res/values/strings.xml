@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Android Versions</string>
+    <string name="screen_title">Android Versions</string>
+    <string name="screen_subtitle">A quick look at classic Android releases</string>
+    <string name="sort_button">Sort A–Z</string>
+    <string name="sort_button_active">Sorted A–Z (tap to reset)</string>
+    <string name="list_description">Android version list</string>
+    <string name="logo_description">Android logo</string>
+    <string name="selected_message">You selected: %1$s (%2$s)</string>
+</resources>

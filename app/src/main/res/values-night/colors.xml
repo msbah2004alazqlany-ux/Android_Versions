@@ -1,0 +1,8 @@
+<resources>
+    <color name="screen_bg">#121713</color>
+    <color name="surface_color">#202922</color>
+    <color name="text_primary">#E5EEE7</color>
+    <color name="text_secondary">#B2C0B5</color>
+    <color name="row_even">#26362B</color>
+    <color name="row_odd">#202922</color>
+</resources>
